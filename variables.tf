@@ -123,7 +123,7 @@ variable "enable_cert_manager" {
 variable "cert_manager_version" {
   description = "cert-manager Helm chart version"
   type        = string
-  default     = "v1.21.3"
+  default     = "v1.21.4"
 }
 
 variable "letsencrypt_email" {
@@ -171,7 +171,7 @@ variable "enable_monitoring" {
 variable "kube_prometheus_stack_version" {
   description = "kube-prometheus-stack Helm chart version"
   type        = string
-  default     = "93.1.0"
+  default     = "96.7.0"
 }
 
 variable "monitoring_grafana_extra_values" {
