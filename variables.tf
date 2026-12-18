@@ -123,7 +123,7 @@ variable "enable_cert_manager" {
 variable "cert_manager_version" {
   description = "cert-manager Helm chart version"
   type        = string
-  default     = "v1.21.3"
+  default     = "v1.21.4"
 }
 
 variable "letsencrypt_email" {
@@ -171,11 +171,11 @@ variable "enable_monitoring" {
 variable "kube_prometheus_stack_version" {
   description = "kube-prometheus-stack Helm chart version"
   type        = string
-  default     = "93.1.0"
+  default     = "96.7.0"
 }
 
 variable "monitoring_grafana_extra_values" {
-  description = "Extra values merged into the kube-prometheus-stack chart's `grafana:` block. Use for operator-side overrides this module does not model directly — `envFromSecret` for OIDC env injection, `grafana.ini` config blocks (auth.generic_oauth, dashboards.default_home_dashboard_path), persistence, plugins. Module-side defaults (sidecar.dashboards.enabled = true) stay applied; operator override wins per top-level `grafana:` key. Empty map (default) preserves existing behaviour."
+  description = "Extra values merged into the kube-prometheus-stack chart's `grafana:` block. Use for operator-side overrides this module does not model directly — `envFromSecret` for OIDC env injection, `grafana.ini` config blocks (auth.generic_oauth, dashboards.default_home_dashboard_path), persistence, plugins. Module-side defaults (sidecar.dashboards.enabled = true) stay applied; operator override wins per top-level `grafana:` key. Empty map (default) preserves existing behaviour. Since Grafana chart 15 (kube-prometheus-stack 95), `REQ_USERNAME` / `REQ_PASSWORD` (and `_FILE`) in `sidecar.<type>.env` fail the render; use `GRAFANA_API_USERNAME` / `GRAFANA_API_PASSWORD`."
   type        = any
   default     = {}
 }
