@@ -147,10 +147,12 @@ resource "helm_release" "monitoring" {
     }) : "{}",
     var.monitoring_node_exporter_textfile_dir != "" ? yamlencode({
       prometheus-node-exporter = {
-        # Helm replaces lists, so the chart's own default comes along.
-        extraArgs = concat(local.node_exporter_chart_extra_args, [
+        # Added after the chart's `defaultArgs` (node-exporter chart 6+), so
+        # the chart's defaults are not repeated here: node-exporter refuses a
+        # flag given twice.
+        extraArgs = [
           "--collector.textfile.directory=/host/root${var.monitoring_node_exporter_textfile_dir}",
-        ])
+        ]
       }
     }) : "{}",
     length(var.monitoring_disabled_default_rules) > 0 ? yamlencode({
@@ -167,14 +169,6 @@ resource "helm_release" "monitoring" {
 }
 
 locals {
-  # prometheus-node-exporter's default `extraArgs` (the subchart's own
-  # default since kube-prometheus-stack 93; chart 96.7.0). Keep in step
-  # with the chart when bumping it.
-  node_exporter_chart_extra_args = [
-    "--collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run/containerd/.+|var/lib/docker/.+|var/lib/kubelet/.+)($|/)",
-    "--collector.filesystem.fs-types-exclude=^(autofs|binfmt_misc|bpf|cgroup2?|configfs|debugfs|devpts|devtmpfs|fusectl|hugetlbfs|iso9660|mqueue|nsfs|overlay|proc|procfs|pstore|rpc_pipefs|securityfs|selinuxfs|squashfs|sysfs|tracefs|erofs)$",
-  ]
-
   # kube-prometheus-stack's default `kubelet.serviceMonitor.metricRelabelings`
   # (chart 96.7.0). Keep in step with the chart when bumping it.
   kubelet_chart_metric_relabelings = [{

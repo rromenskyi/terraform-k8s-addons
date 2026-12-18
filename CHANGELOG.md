@@ -10,10 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [2.19.0] - 2026-12-18
 
 ### Security
-- kube-prometheus-stack 96.7.0 (was 93.1.0): Grafana chart 15.4.0, Grafana 13.4.0. Grafana chart 15 fixes GHSA-w924-56xw-8jfv: the dashboard/datasource sidecars sent the Grafana admin credentials with every request, including downloads of `*.url` keys from watched ConfigMaps and Secrets. Since chart 94 Alertmanager (and the admission webhook Deployment, Thanos Ruler) no longer mount a service account token; since 96 Alertmanager uses the distroless image. Prometheus Operator stays v0.95.2. Alertmanager, the admission webhook and Grafana restart once.
+- kube-prometheus-stack 96.7.0 (was 93.1.0): Grafana chart 15.4.0, Grafana 13.4.0. Grafana chart 15 fixes GHSA-w924-56xw-8jfv: the dashboard/datasource sidecars sent the Grafana admin credentials with every request, including downloads of `*.url` keys from watched ConfigMaps and Secrets. Since chart 94 Alertmanager (and the admission webhook Deployment, Thanos Ruler) no longer mount a service account token; since 96 Alertmanager uses the distroless image. Prometheus Operator v0.95.2 (was v0.95.1). Alertmanager, the admission webhook and Grafana restart once.
 - cert-manager v1.21.4 (was v1.21.3): Go and dependency updates for reported vulnerabilities (CVE-2026-97054 in `net/http` among them), ACME fixes. 1.22.0 is left for later: it changes the ECDSA default curve and adds stricter webhook checks.
 
 ### Changed
+- `monitoring_node_exporter_textfile_dir`: the textfile flag is now the only `extraArgs` entry. node-exporter chart 6 moved the filesystem excludes to `defaultArgs` and appends `extraArgs` to them; repeating them would make node-exporter refuse to start.
 - `apiserver_chart_metric_relabelings` follows the chart's new default: `apiserver_watch_events_dispatch_duration_seconds_bucket` drops the same le buckets as upstream.
 
 ## [2.18.0] - 2026-11-08
