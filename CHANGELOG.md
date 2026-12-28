@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 - Traefik chart 43.4.0 (Traefik v3.8.3; was 42.3.1, v3.7.17): fixes the advisories published between v3.7.18 and v3.7.23, among them unauthenticated memory exhaustion through `Accept-Encoding` in the Compress middleware and unbounded TLS handshakes on TCP routers. Needs Traefik v3.7 or newer. The entry points keep accepting requests for 5 s after SIGTERM, so a pod takes 5 s longer to stop. The CRDs change; this module applies them. Traefik now logs a warning for TLS options that also allow non-post-quantum key exchanges, the defaults included. With the Gateway API provider, install the Gateway API v1.7.0 CRDs first (this module does not enable that provider).
-- kube-prometheus-stack 96.11.1 (was 96.7.0): Grafana 13.4.1 (six CVEs), Prometheus Operator v0.96.0, k8s-sidecar 2.20.0.
+- kube-prometheus-stack 96.11.1 (was 96.7.0): Grafana 13.4.1 (seven CVEs, among them the critical CVE-2026-142621 in SQL Expressions), Prometheus Operator v0.96.0, k8s-sidecar 2.20.0.
 
 ## [2.19.0] - 2026-12-18
 
