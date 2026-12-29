@@ -170,7 +170,7 @@ resource "helm_release" "monitoring" {
 
 locals {
   # kube-prometheus-stack's default `kubelet.serviceMonitor.metricRelabelings`
-  # (chart 96.7.0). Keep in step with the chart when bumping it.
+  # (chart 96.11.1). Keep in step with the chart when bumping it.
   kubelet_chart_metric_relabelings = [{
     sourceLabels = ["__name__", "le"]
     regex        = "(csi_operations|storage_operation_duration)_seconds_bucket;(0.25|2.5|15|25|120|600)(\\.0)?"
@@ -178,7 +178,7 @@ locals {
   }]
 
   # kube-prometheus-stack's default `kubeApiServer.serviceMonitor.metricRelabelings`
-  # (chart 96.7.0). Keep in step with the chart when bumping it.
+  # (chart 96.11.1). Keep in step with the chart when bumping it.
   apiserver_chart_metric_relabelings = [{
     sourceLabels = ["__name__", "le"]
     regex        = "(etcd_request|apiserver_request_slo|apiserver_request_sli|apiserver_request)_duration_seconds_bucket;(0\\.15|0\\.2|0\\.3|0\\.35|0\\.4|0\\.45|0\\.6|0\\.7|0\\.8|0\\.9|1\\.25|1\\.5|1\\.75|2|3|3\\.5|4|4\\.5|6|7|8|9|15|20|40|45|50)(\\.0)?"
